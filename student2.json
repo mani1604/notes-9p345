@@ -1,0 +1,14 @@
+{
+    "roll": 102,
+    "name": "Jill",
+    "marks": [
+        81.5,
+        56.0,
+        91.0
+    ],
+    "address": {
+        "street": "ABC street",
+        "city": "Bangalore",
+        "state": "Karnataka"
+    }
+}

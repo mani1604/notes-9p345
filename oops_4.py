@@ -99,5 +99,59 @@ print(r1 + r2)
 
 print(r1)
 
+"""
+Q. Create a class Square with instance variable 'side' and instance method area() 
+that calculates area of the square 
+a. Define __str__ method for class Square
+Verify its usage.
+
+b. Define a method to the class Square which checks if a square object is less than another
+square1 < square2
+Returns True if side of square1 is less than the side of square2, else returns False
+
+c. Define a method to the class Square which subtracts the areas of 2 square 
+# square1 - square2
+Returns the difference of the areas of both squares (absolute value)
+"""
+
+class Square:
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+    
+    def __str__(self):
+        return f"{self.side}"
+
+    def __lt__(self, other):
+        return self.side < other.side
+    
+    def __sub__(self, other):
+        return abs(self.area() - other.area())
+    
+
+sq1 = Square(6)
+sq2 = Square(8)
+
+print(f"Printing object sq1: {sq1}")
+print(f"Printing object sq2: {sq2}")
+print(f"sq1 < sq2: {sq1 < sq2}")
+print(f"sq1 - sq2: {sq1 - sq2}")
 
 
+# Method Overloading
+
+class A:
+    def f1(self, x, y):
+        return x + y
+    
+    def f1(self, a, b, c):
+        return a + b + c
+    
+obj = A()
+# print(obj.f1(10,20)) # TypeError: A.f1() missing 1 required positional argument: 'c'
+print(obj.f1(1,2,3))
+
+# In Python, there is NO method overloading
+# The latest method is called always
